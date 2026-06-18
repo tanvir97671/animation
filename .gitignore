@@ -1,0 +1,22 @@
+.venv/
+.runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+
+# Downloaded models and generated media are intentionally not committed.
+.cache/
+gemini_images/originals/
+motion/*.mp4
+segments/*.mp4
+output/*
+!output/.gitkeep
+audio/*.m4a
+audio/*.mp3
+audio/*.wav
+audio/dialogue/*
+!audio/dialogue/.gitkeep
+!audio/dialogue/README.md

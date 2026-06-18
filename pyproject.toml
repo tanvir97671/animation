@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunnah-water-video"
+version = "1.0.0"
+description = "Budget-controlled LTX-Video and FFmpeg pipeline for a three-minute educational animation"
+requires-python = ">=3.10,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+tts = [
+  "kokoro>=0.9.4,<1",
+  "numpy>=1.26,<3",
+  "soundfile>=0.12,<1",
+]
+
+[project.scripts]
+sunnah-video = "sunnah_video.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

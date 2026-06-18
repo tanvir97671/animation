@@ -1,0 +1,973 @@
+SUNNAH WATER VIDEO - COMPLETE 3-MINUTE PRODUCTION GUIDE
+=======================================================
+
+Project: Educational 2D Islamic video for Muslim-American children
+Format: YouTube landscape, 16:9, 1920x1080, 30 fps, exactly 3:00
+Method: Gemini Nano Banana Pro stills + optional Lightning AI motion + iPhone or FFmpeg assembly
+Main character: Yusuf, an 8-year-old Muslim-American boy
+
+IMPORTANT REALITY CHECK
+-----------------------
+No generative image or image-to-video model can guarantee zero drift across separately
+generated shots. The workflow below minimizes drift through fixed references, previous-frame
+chaining, low-motion prompts, and manual approval. For shots involving fingers, a glass, or
+the mouth, deterministic pan/zoom animation is recommended instead of generative motion.
+That is the only dependable way to prevent hands, faces, and props from changing.
+
+
+1. VERIFIED LESSON SCOPE
+========================
+
+Teach these core manners:
+
+1. Say "Bismillah" before drinking.
+2. Use the right hand.
+3. Drink calmly in three portions, lowering the glass between portions.
+4. Breathe away from the glass; never breathe or blow into it.
+5. Sit when practical as a good manner, but do not tell children that drinking while
+   standing is always invalid or forbidden. Authentic reports record both instructions
+   against standing and occasions when the Prophet drank standing.
+6. Say "Alhamdulillah" after finishing.
+
+Do not add unsupported viral claims such as facing the qiblah, looking into the water,
+reciting a special long dua, or claiming an exact medical benefit for every action.
+Have the final script checked by a trusted local scholar or qualified Islamic educator
+before publishing, particularly the sit/stand wording.
+
+Primary lesson references:
+- Right hand: Sahih Muslim 2020a
+  https://sunnah.com/muslim:2020a
+- Three pauses/breaths during a drink: Sahih Muslim 2028a
+  https://sunnah.com/muslim:2028a
+- Do not breathe or blow into a vessel: Sunan Abi Dawud 3728, graded Sahih on the page
+  https://sunnah.com/abudawud:3728
+- Bismillah, two or three portions, and Alhamdulillah: Jami at-Tirmidhi 1885;
+  the page labels the report Gharib, so retain the scholar-review step
+  https://sunnah.com/tirmidhi:1885
+- Sitting/standing nuance: Sahih Muslim 2026 and Sahih al-Bukhari 5615
+  https://sunnah.com/muslim:2026
+  https://sunnah.com/bukhari:5615
+
+
+2. TOOLS AND DEVICE PLAN
+========================
+
+Use the laptop for:
+- Script, file organization, reference review, FFmpeg assembly, backups, and upload.
+- Do not attempt a large local video model on the i5/12 GB laptop.
+
+Use Gemini Nano Banana Pro for:
+- Character sheet, environment sheet, prop sheet, and 18 approved 2K 16:9 stills.
+- Current official API model name: gemini-3-pro-image.
+- Google documents support for 16:9 output, up to 5 high-fidelity character images,
+  and up to 14 total references for Gemini 3 Pro Image.
+- Official documentation: https://ai.google.dev/gemini-api/docs/image-generation
+
+Use Lightning AI credits for:
+- A cloud GPU running ComfyUI and an image-to-video model such as LTX-Video.
+- Animate only the low-risk shots identified below. Do not waste credits animating
+  rejected stills or difficult hand-to-mouth actions.
+
+Use the iPhone 14 Pro Max for:
+- Voice recording in Voice Memos.
+- Optional assembly in iMovie if preferred.
+- Final viewing test on phone speakers and a small screen.
+
+Audio policy for a conservative halal production:
+- Use the child's/narrator's voice, room tone, water-pour sound, and soft nature ambience.
+- Do not download copyrighted nasheeds or music.
+- If your channel follows a different scholarly view on instruments, get approval before use.
+
+
+3. FOLDER AND FILE NAMES
+========================
+
+Create this structure:
+
+sunnah_water_project/
+  references/
+    character_sheet.png
+    expression_sheet.png
+    kitchen_reference.png
+    prop_sheet.png
+  images/
+    scene_01.png through scene_18.png
+  motion/
+    motion_01.mp4, motion_02.mp4, etc. (optional)
+  audio/
+    narration.m4a
+    ambience.m4a (optional)
+  segments/
+  subtitles.srt
+  assemble_video.py
+
+Naming is mandatory. Never use names such as final2.png or newest-final.png.
+
+
+4. CONTINUITY BIBLE - NEVER CHANGE THESE FACTS
+===============================================
+
+CHARACTER LOCK
+- Yusuf is exactly 8 years old, Muslim-American, medium warm-brown skin.
+- Round child face, large dark-brown almond eyes, small rounded nose.
+- Short dark-brown curly hair with the same silhouette in every shot.
+- Teal long-sleeve crew-neck shirt, navy straight-leg pants, clean white socks.
+- Narrow navy wristband on HIS RIGHT wrist only. No wristband on his left wrist.
+- Four fingers and one thumb on each hand, normal child proportions.
+- No shoes indoors, no hat, no logos, no wardrobe changes.
+- The wrist with the navy band is the hand that holds the drinking glass.
+
+ENVIRONMENT LOCK
+- Same cozy suburban American family kitchen in every scene.
+- Morning light always enters from one window on frame-left.
+- Sink centered beneath that window.
+- Pale mint-green lower cabinets, warm cream upper cabinets, brass round knobs.
+- White quartz counter with faint gray veins.
+- Clear glass drying rack immediately to the right of the sink.
+- Transparent filtered-water pitcher with a teal lid on the counter left of the sink.
+- Round honey-oak table on frame-right with one matching chair facing three-quarter left.
+- Small blue woven table runner; no tablecloth.
+- Refrigerator at far right with exactly three plain round magnets: red, yellow, blue.
+- Red maple tree visible through the window; clear morning sky.
+- No object may teleport, multiply, change color, or move unless the shot says so.
+
+STYLE LOCK
+- Warm premium 2D children's educational animation.
+- Clean hand-drawn outlines, flat colors, gentle cel shading, subtle paper texture.
+- Friendly contemporary American public-television feeling without copying any brand.
+- Consistent line weight, soft morning lighting, calm expressions.
+- Not photorealistic, not 3D, not anime, not watercolor, not vector clip art.
+- Respectful Islamic content. Do not depict prophets, companions, angels, or sacred figures.
+- No generated words, Arabic calligraphy, subtitles, watermark, or logo inside the image.
+
+CAMERA LOCK
+- 16:9 landscape, 2K output.
+- Eye-level camera unless the shot explicitly says close-up.
+- Use only wide, medium, medium-close, and insert shots from the same side of the room.
+- Do not cross the camera axis: the sink stays frame-left and table stays frame-right.
+
+GLOBAL FAILURE BLOCK - APPEND TO EVERY IMAGE PROMPT
+---------------------------------------------------
+Preserve Yusuf's exact face, hair silhouette, age, skin tone, body proportions, teal shirt,
+navy pants, white socks, and right-wrist navy band from the approved reference. Preserve the
+exact kitchen floor plan, cabinet colors, window, sink, pitcher, table, chair, runner,
+refrigerator, magnets, lighting direction, and morning time. Preserve correct anatomy:
+two arms, two hands, five digits per hand, no fused fingers, no extra fingers, no twisted
+wrists, no duplicate glass, no bent glass, no liquid outside the glass. Do not mirror the
+character. Do not redesign, restyle, crop limbs awkwardly, add text, add a logo, add another
+person, change the weather, or change the camera side. Output one unified full-frame 16:9
+scene, never a collage, split screen, storyboard, comic panel, or segmented image.
+
+
+5. CREATE THE FOUR MASTER REFERENCES IN GEMINI
+===============================================
+
+Generate and approve these before any story frames. Use Nano Banana Pro / Gemini 3 Pro
+Image, 16:9 for kitchen, and 2K quality. The sheets may be square or landscape.
+
+PROMPT A - CHARACTER SHEET
+--------------------------
+Create a professional 2D animation model sheet for one original character named Yusuf.
+He is an 8-year-old Muslim-American boy with medium warm-brown skin, a round child face,
+large dark-brown almond eyes, a small rounded nose, and short dark-brown curly hair with a
+simple memorable silhouette. Outfit: teal long-sleeve crew-neck shirt, navy straight-leg
+pants, white socks, no shoes, no logos. A narrow navy wristband is on HIS RIGHT wrist only.
+Show full-body front, three-quarter front, side profile facing left, and back views at equal
+scale, plus one neutral head close-up. Correct child anatomy and identical design in every
+view. Warm premium 2D children's educational animation, clean hand-drawn outlines, flat
+colors, gentle cel shading, subtle paper texture. Plain warm-white background. No words,
+labels, symbols, extra characters, props, collage borders, or cropped feet.
+
+PROMPT B - EXPRESSION SHEET
+---------------------------
+Using the approved Yusuf character sheet as the only identity reference, create six head-and-
+shoulder expressions of the exact same child: neutral, gently thirsty, curious, remembering,
+content after a sip, and grateful smile. Keep identical facial structure, eyes, hair, skin,
+teal shirt, line weight, and 2D style. Correct anatomy. Plain warm-white background. No words,
+labels, props, exaggerated comedy, open-mouth distortion, or design changes.
+
+PROMPT C - KITCHEN REFERENCE
+----------------------------
+Create a clean empty establishing frame of the exact kitchen described in the ENVIRONMENT
+LOCK. Wide eye-level 16:9 view from one fixed camera side: sink and morning window on frame-
+left; pale mint lower cabinets and cream upper cabinets; white quartz counter; clear-glass
+drying rack right of sink; transparent filtered-water pitcher with teal lid left of sink;
+round honey-oak table and one chair on frame-right; blue woven runner; refrigerator at far
+right with exactly red, yellow, and blue round magnets; red maple tree outside. Warm premium
+2D children's educational animation with clean outlines, flat colors, gentle cel shading,
+and subtle paper texture. No people, text, logos, extra doors, extra chairs, or clutter.
+
+PROMPT D - PROP SHEET
+---------------------
+Using the kitchen reference's exact 2D style, create an animation prop sheet on a warm-white
+background: one clear cylindrical child-size drinking glass shown empty, half-full, and two-
+thirds full; one transparent filtered-water pitcher with teal lid shown front and side; one
+narrow navy child wristband. Preserve exact shapes and colors across views. Clean outlines,
+flat colors, gentle cel shading. No words, labels, logos, hands, people, extra props, or water
+outside a container.
+
+REFERENCE APPROVAL CHECK
+------------------------
+Approve only if:
+- Yusuf looks identical across every view and the right wristband is correct.
+- Both hands have normal anatomy.
+- The kitchen spatial map is clear and every anchor object is present once.
+- The glass and pitcher are simple enough to remain consistent.
+- No generated text exists.
+
+
+6. GEMINI WORKFLOW FOR EVERY STORY IMAGE
+=========================================
+
+For scene 01 attach, in this order:
+1. character_sheet.png
+2. expression_sheet.png
+3. kitchen_reference.png
+4. prop_sheet.png
+
+For scenes 02-18 attach:
+1. character_sheet.png
+2. kitchen_reference.png
+3. prop_sheet.png
+4. the immediately previous approved scene
+
+Start scene 01 with:
+
+REFERENCE ORDER: image 1 is the immutable Yusuf identity; image 2 is the immutable Yusuf
+expression design; image 3 is the immutable kitchen; image 4 is the immutable prop design.
+Treat all four as production model sheets, not loose inspiration.
+
+Start scenes 02-18 with:
+
+REFERENCE ORDER: image 1 is the immutable Yusuf identity; image 2 is the immutable kitchen;
+image 3 is the immutable prop design; image 4 is the immediately previous approved story
+frame and defines the starting state. Treat all four as production references, not loose
+inspiration.
+
+Then paste the shot prompt and the GLOBAL FAILURE BLOCK. Generate one result at a time.
+Do not ask for all shots in one response. Do not continue until the current image passes QC.
+Every third shot, compare again to the original character and kitchen references to prevent
+cumulative drift.
+
+
+7. EXACT 18-SHOT STORYBOARD, NARRATION, AND PROMPTS
+===================================================
+
+Each shot lasts exactly 10 seconds. Total: 180 seconds.
+
+SCENE 01 - 00:00-00:10 - HOOK
+Narration:
+"Yusuf just finished playing, and he is thirsty. Can a simple glass of water become an act
+of worship? Let's learn beautiful Sunnah manners together."
+
+Image prompt:
+Wide establishing view of the locked kitchen. Yusuf has just entered from the frame-right
+doorway and pauses naturally, one hand near his chest, looking gently thirsty toward the
+water pitcher at frame-left. His entire body is visible. Both hands are relaxed and clearly
+formed. Keep the kitchen reference composition exact. Leave clean negative space at upper
+center for editor-added title text. This is the first frame of one continuous morning scene.
+
+Motion prompt (Lightning-safe):
+Very slow camera dolly inward. Yusuf blinks once and breathes gently; tiny natural shirt and
+hair movement. The kitchen and every object remain completely rigid. No walking, talking,
+hand movement, facial redesign, or added objects.
+
+SCENE 02 - 00:10-00:20 - WATER IS A BLESSING
+Narration:
+"Water is one of Allah's wonderful blessings. Yusuf walks calmly to the same counter, ready
+to drink carefully and remember the One who provided it."
+
+Image prompt:
+Continue directly from scene 01. Medium-wide view from the same camera side. Yusuf is midway
+between the doorway and sink, taking one small natural step toward frame-left. His face,
+clothes, scale, and right wristband are unchanged. The pitcher remains left of the sink,
+glass remains in the rack right of the sink, and all furniture stays fixed.
+
+Motion prompt (Lightning-safe):
+Yusuf completes only one slow small step toward the sink while the camera gently pans left.
+Subtle blink and breathing. Keep face, fingers, clothing, kitchen geometry, pitcher, rack,
+table, refrigerator, magnets, window view, and lighting perfectly unchanged.
+
+SCENE 03 - 00:20-00:30 - CHOOSE THE GLASS
+Narration:
+"He chooses a clean glass. There is no rushing, silliness, or waste. Good manners begin even
+before the first sip reaches his lips."
+
+Image prompt:
+Continue directly from scene 02. Medium shot at the sink from the same side. Yusuf stands in
+front of the counter and reaches with his right-wristband hand toward the one empty clear
+glass in the drying rack. His hand is still a few centimeters from the glass, so fingers do
+not overlap it. The pitcher stays on the left. Show both arms and anatomically correct hands.
+
+Motion method:
+DO NOT use generative image-to-video. Apply a deterministic 3 percent slow zoom only.
+
+SCENE 04 - 00:30-00:40 - FILL THE GLASS
+Narration:
+"Yusuf places the glass safely on the counter and pours enough clean water. The glass stays
+on the counter, making the action steady and easy."
+
+Image prompt:
+Continue from scene 03 without changing camera side. Yusuf has placed the approved clear
+glass upright on the counter. With his left hand he gently tips the approved teal-lidded
+pitcher above it. His right-wristband hand rests open on the counter, not touching the glass.
+The glass is becoming two-thirds full. One smooth water stream, correct gravity, no spill.
+Keep hands separated from glass edges and show the full pitcher, stream, and glass clearly.
+
+Motion method:
+DO NOT use generative motion. Use a slow 2 percent zoom. Add a separate licensed or self-
+recorded water-pour sound during editing.
+
+SCENE 05 - 00:40-00:50 - PREPARE CALMLY
+Narration:
+"He returns the pitcher, carries the glass carefully in his right hand, and places it on the
+same table. Now Yusuf is ready to begin."
+
+Image prompt:
+Continue from scene 04 after only these actions: Yusuf returned the pitcher to its original
+locked position, carried the glass to the table using his right-wristband hand, and walked
+to the one chair. Medium-wide shot from the same camera axis. Yusuf now stands beside the
+chair and is placing the two-thirds-full glass upright onto the blue runner with his right-
+wristband hand. His left hand is open and separate. The glass bottom is just touching the
+runner; water is level and still. The pitcher is visible in its original place left of sink.
+No spill, duplicate container, wet counter, moved furniture, or changed background.
+
+Motion method:
+DO NOT use generative motion. Use a deterministic slow pan from Yusuf's wristband to the
+glass on the runner.
+
+SCENE 06 - 00:50-01:00 - SIT WHEN PRACTICAL
+Narration:
+"When it is practical, Yusuf sits down to drink. Sitting is a careful Sunnah manner we can
+practice, while remembering authentic reports also describe drinking while standing."
+
+Image prompt:
+Continue in the same kitchen and morning. Medium-wide view preserving the camera axis.
+Yusuf is now seated naturally in the one honey-oak chair at the round table on frame-right.
+The two-thirds-full glass stands on the blue runner in front of him. Both feet in white socks
+rest on the floor. Both hands rest open near the table without touching the glass.
+
+Motion prompt (Lightning-safe if the still passes anatomy QC):
+Subtle camera push-in. Yusuf blinks once and settles his shoulders slightly. Glass, liquid,
+hands, table, chair, runner, and kitchen remain rigid. No reaching or mouth movement.
+
+SCENE 07 - 01:00-01:10 - SAY BISMILLAH
+Narration:
+"Before touching the glass, Yusuf says, 'Bismillah' - in the name of Allah. It is short,
+simple, and turns an everyday habit into remembrance."
+
+Image prompt:
+Continue from scene 06. Medium-close shot from the same camera side. Yusuf remains seated,
+looking peacefully at the glass. His lips are gently together at the end of saying
+Bismillah; do not show exaggerated speech. Both hands remain visible on the table, and the
+right-wristband hand is closest to the glass without touching it. Leave lower-center space
+for editor-added caption.
+
+Motion prompt (Lightning-safe):
+Tiny head nod, one soft blink, and gentle breathing only. Do not animate speech, hands,
+glass, liquid, furniture, or background.
+
+SCENE 08 - 01:10-01:20 - USE THE RIGHT HAND
+Narration:
+"Next, he holds the glass with his right hand. Look for the navy wristband: that helps us
+check that the correct hand stays consistent."
+
+Image prompt:
+Continue from scene 07. Medium-close shot. Yusuf's own RIGHT hand, identified by the narrow
+navy wristband, now wraps naturally around the lower half of the glass while it still rests
+on the table. His left hand rests flat and separate. Show five correctly formed digits on
+the right hand with no finger hidden through the glass. Water remains two-thirds full.
+
+Motion method:
+DO NOT use generative motion. Apply a deterministic slow zoom toward the navy wristband and
+glass. Add editor text "Use the right hand"; never ask the image model to render the words.
+
+SCENE 09 - 01:20-01:30 - LIFT CAREFULLY
+Narration:
+"Yusuf lifts the glass steadily with that right hand. He keeps his body calm and brings the
+rim close without tipping or spilling."
+
+Image prompt:
+Continue from scene 08. Same medium-close angle. Yusuf's right-wristband hand holds the glass
+upright at chest height, still several centimeters below his closed mouth. His left hand
+stays visible on the table. Keep the glass cylindrical, water level horizontal, fingers
+correct, wrist straight, face identical, and eyes gently focused on the rim.
+
+Motion method:
+DO NOT use generative motion. Use a slow vertical pan from wristband to Yusuf's face.
+
+SCENE 10 - 01:30-01:40 - FIRST PORTION
+Narration:
+"He takes the first small drink - not one giant gulp. The motion is gentle, the glass stays
+in his right hand, and nothing spills."
+
+Image prompt:
+Continue from scene 09. Tight but uncropped medium-close shot. The glass rim lightly touches
+Yusuf's closed sipping lips. His head remains nearly upright; glass tilts only slightly.
+His right-wristband hand has a simple correct grip around the lower glass. Left hand remains
+on table. Eyes relaxed. Water slightly below the previous level. No open mouth or visible
+tongue, no glass intersecting face, no distorted cheek, no spill.
+
+Motion method:
+DO NOT use generative motion. Hold the approved image with a very slow 2 percent zoom.
+
+SCENE 11 - 01:40-01:50 - BREATHE AWAY
+Narration:
+"Then Yusuf lowers the glass away from his face and pauses. He breathes normally away from
+the rim - never into the water."
+
+Image prompt:
+Continue from scene 10. Same angle and seated pose. Yusuf has lowered the upright glass to
+chest height, at least twenty centimeters from his closed mouth. His right-wristband hand
+still holds it. His head turns a few degrees away from the rim while he breathes gently
+through his nose. Water level is slightly lower. No visible breath cloud and no blowing.
+
+Motion method:
+DO NOT use generative motion. Slow 2 percent zoom out to emphasize the safe distance.
+
+SCENE 12 - 01:50-02:00 - SECOND PORTION
+Narration:
+"Now comes the second small drink. Same child, same glass, same right hand, and the same calm
+manners - one continuous action in one kitchen."
+
+Image prompt:
+Continue from scene 11. Same framing. Yusuf takes a second small sip with the rim lightly at
+closed sipping lips. Right-wristband hand and grip remain identical. Left hand stays on the
+table. Glass angle remains slight and safe. Water is now near half-full. Preserve face and
+all background anchors exactly. No mouth, finger, glass, or liquid deformation.
+
+Motion method:
+DO NOT use generative motion. Use only a gentle 2 percent deterministic push-in.
+
+SCENE 13 - 02:00-02:10 - PAUSE AGAIN
+Narration:
+"He lowers the glass again and breathes away from it. These pauses help children remember:
+drink, lower, breathe away; then repeat calmly."
+
+Image prompt:
+Continue from scene 12. Match scene 11's safe pause pose while preserving the slightly lower
+water level. Glass upright at chest height and twenty centimeters from Yusuf's closed mouth.
+Head turned a few degrees away from rim, right-wristband hand holding, left hand on table.
+Same expression, anatomy, camera side, furniture, and lighting.
+
+Motion method:
+DO NOT use generative motion. Slow 2 percent zoom out. Add three soft chime-free visual dots
+as editor graphics, not as generated image content.
+
+SCENE 14 - 02:10-02:20 - THIRD PORTION
+Narration:
+"Yusuf takes the third and final small drink. Three does not mean three noisy gulps; it means
+calm portions with breathing outside the glass."
+
+Image prompt:
+Continue from scene 13. Same seated medium-close frame. Yusuf takes his third small sip.
+Right-wristband hand holds the same glass with the same grip. Rim lightly touches closed
+sipping lips, slight tilt only, eyes relaxed. Water is now low but not completely gone.
+Left hand visible on table. Preserve exact anatomy and background; no spill or deformation.
+
+Motion method:
+DO NOT use generative motion. Hold with a very slow 2 percent zoom.
+
+SCENE 15 - 02:20-02:30 - NEVER BLOW INTO IT
+Narration:
+"Notice what Yusuf never does: he never breathes or blows into the glass. Each breath happens
+only after the glass is safely away."
+
+Image prompt:
+Continue from scene 14. Yusuf has placed the same glass upright back on the blue runner.
+His right-wristband hand has released it and rests beside it; left hand also visible and
+separate. His mouth is closed, face is well away from the glass, and he looks attentive.
+Low water level remains. No blowing pose, breath effect, duplicate glass, or moved furniture.
+
+Motion method:
+Deterministic slow zoom out only. Add editor symbol and caption; do not generate symbols.
+
+SCENE 16 - 02:30-02:40 - SAY ALHAMDULILLAH
+Narration:
+"After finishing, Yusuf smiles and says, 'Alhamdulillah' - all praise is for Allah. Gratitude
+is the beautiful ending to this simple Sunnah routine."
+
+Image prompt:
+Continue from scene 15. Same seated medium shot. The glass remains upright on the runner.
+Yusuf gives a small grateful smile with lips gently together after saying Alhamdulillah.
+His right-wristband hand rests over his own chest and left hand rests on the table. Correct
+hands, unchanged face and clothing, same kitchen and morning light. Leave lower-center space
+for editor-added caption.
+
+Motion prompt (Lightning-safe only if hand remains stable):
+Very subtle camera push-in, one blink, and gentle breathing. Right hand, wristband, glass,
+liquid, table, furniture, face design, and background stay structurally fixed.
+
+SCENE 17 - 02:40-02:50 - QUICK RECAP
+Narration:
+"Let's remember: Bismillah, right hand, three calm portions, breathe away from the glass,
+sit when practical, and finish with Alhamdulillah."
+
+Image prompt:
+Continue from scene 16. Return to a medium-wide view of the same seated Yusuf and exact
+kitchen. He smiles gently beside the glass, both correct hands resting visibly on the table.
+Create generous uncluttered negative space across the upper half for six editor-added recap
+icons and words. Do not generate any text, icons, panels, bubbles, or infographic elements.
+One unified kitchen frame only.
+
+Motion method:
+Deterministic 3 percent slow zoom. Add recap words and icons in the editor one at a time.
+
+SCENE 18 - 02:50-03:00 - OUTRO
+Narration:
+"Practice with your family, and ask a trusted teacher when you have questions. Which Sunnah
+manner will you remember at your next drink? Assalamu alaikum!"
+
+Image prompt:
+Continue from scene 17. Wide closing view of the exact kitchen. Yusuf stands beside the table
+without holding the glass and gives a small friendly wave with his LEFT hand; his right hand
+with navy wristband rests naturally at his side. The glass remains on the runner. Show full
+body, correct hands, white socks, calm grateful smile, and ample upper-center negative space
+for the editor-added end title. Same morning light and every object in its locked place.
+
+Motion prompt (Lightning-safe after strict hand QC):
+Slow camera pullback. Yusuf makes one very small left-hand wave and blinks once. Preserve
+five digits, face, right wristband, clothing, glass, kitchen, magnets, window, and lighting.
+No speaking mouth, object movement, or new elements.
+
+
+8. REPAIR PROMPTS WHEN A FRAME FAILS
+====================================
+
+Do not say only "fix the hand." Use one of these precise edit prompts with the failed image
+plus the original references.
+
+HAND REPAIR
+Keep every pixel, composition, facial feature, pose, prop, color, and background unchanged
+except Yusuf's [RIGHT/LEFT] hand. Replace only that hand with a normal 8-year-old hand in the
+same pose: one palm, four fingers, one thumb, natural joints, no fusion, no extra digits.
+The navy wristband remains only on his right wrist. Do not move the glass or change framing.
+
+FACE REPAIR
+Keep the entire approved scene unchanged except Yusuf's face. Restore the exact facial
+identity from character_sheet.png: same round shape, dark-brown almond eyes, small rounded
+nose, warm-brown skin, short curly hair silhouette, child age, and calm expression. Do not
+alter pose, clothing, hands, glass, background, crop, or lighting.
+
+KITCHEN REPAIR
+Keep Yusuf, pose, hands, glass, camera, and lighting unchanged. Restore only the background
+to kitchen_reference.png: sink and window left, pitcher left of sink, rack right of sink,
+mint and cream cabinets, table and one chair right, blue runner, refrigerator with exactly
+three red/yellow/blue round magnets. Do not add or remove anything else.
+
+CONTINUITY REPAIR
+Use the previous approved scene as the exact starting state. Keep identity, environment,
+camera axis, object locations, lighting, outfit, wristband, and prop geometry locked. Apply
+only this single state change: [DESCRIBE ONE ACTION]. Everything else must remain unchanged.
+
+
+9. LIGHTNING AI + COMFYUI MOTION WORKFLOW
+=========================================
+
+Recommended credit-saving rule:
+- Animate generatively only scenes 01, 02, 06, 07, 16, and possibly 18.
+- Use deterministic pan/zoom for scenes 03-05 and 08-15.
+- Scene 17 should use editor-added text animation, not generative video.
+
+Cloud setup:
+1. Sign in to Lightning AI and create a Studio.
+2. Select the least expensive NVIDIA GPU with at least 24 GB VRAM if available.
+3. Stop the Studio whenever you are not actively generating; credits are time-based.
+4. Prefer a current ComfyUI template/app in Lightning's catalog. If none is available,
+   open a terminal in a blank GPU Studio and run:
+
+   git clone https://github.com/Comfy-Org/ComfyUI.git
+   cd ComfyUI
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   python main.py --listen 0.0.0.0 --port 8188
+
+5. Expose/open port 8188 using the Studio's port or web-preview control.
+6. In ComfyUI, choose an official image-to-video template. LTX-Video is integrated into
+   ComfyUI; its official repository recommends the ComfyUI workflow:
+   https://github.com/Lightricks/LTX-Video
+7. For lower credit use, start with an LTX-Video 2B distilled workflow at 768x432 or the
+   nearest 16:9 size, 24 fps, 4-5 seconds, low motion. Use the current model/workflow links
+   in the repository instead of random third-party downloads.
+8. Upload only an approved PNG. Paste its scene-specific motion prompt.
+9. Generate one preview. Reject immediately for face, hand, glass, or background drift.
+10. Download accepted clips as motion_XX.mp4. Stop the GPU Studio when finished.
+
+GLOBAL VIDEO NEGATIVE PROMPT
+----------------------------
+character redesign, face change, age change, hairstyle change, eye change, wardrobe change,
+mirrored wristband, extra fingers, missing fingers, fused fingers, warped hand, twisted arm,
+glass deformation, duplicate glass, changing water level, drinking action, lip deformation,
+speaking mouth, camera-axis change, background morph, moving cabinets, moving furniture,
+changing magnets, new objects, text, logo, watermark, flicker, jump cut, scene transition,
+high motion, fast camera, zoom burst, 3D render, photorealism
+
+Use very low motion strength/denoise. If the workflow exposes a seed, record it in a log.
+Do not assume the same seed alone guarantees continuity; the input frame and references are
+more important.
+
+
+10. VOICE RECORDING ON IPHONE
+=============================
+
+1. Record in a quiet room with curtains, bedding, or clothes to reduce echo.
+2. Put the iPhone in Airplane Mode. Open Voice Memos.
+3. Keep it 15-20 cm from the narrator, slightly to the side to reduce breath noise.
+4. Record each scene as a separate take, leaving one second of silence before and after.
+5. Speak warm, clear American English at about 115-125 words per minute.
+6. Pronounce: Bis-mil-lah; Al-ham-du-lil-lah; As-sa-laa-mu a-lay-kum.
+7. Do not imitate a celebrity or use a child's cloned voice.
+8. Export recordings to the laptop and assemble them into one narration.m4a lasting 3:00.
+9. Keep peaks below 0 dB; target clear speech louder than ambience.
+10. Ask a native American-English reviewer and Islamic educator to listen once.
+
+
+11. SUBTITLE FILE CONTENT
+=========================
+
+Save the following as subtitles.srt using UTF-8:
+
+1
+00:00:00,000 --> 00:00:10,000
+Yusuf is thirsty. Can a glass of water become an act of worship?
+
+2
+00:00:10,000 --> 00:00:20,000
+Water is one of Allah's wonderful blessings.
+
+3
+00:00:20,000 --> 00:00:30,000
+Choose a clean glass and begin calmly.
+
+4
+00:00:30,000 --> 00:00:40,000
+Pour enough clean water without rushing.
+
+5
+00:00:40,000 --> 00:00:50,000
+Return the pitcher and prepare to begin.
+
+6
+00:00:50,000 --> 00:01:00,000
+Sit when practical as a careful Sunnah manner.
+
+7
+00:01:00,000 --> 00:01:10,000
+Before drinking, say: Bismillah.
+
+8
+00:01:10,000 --> 00:01:20,000
+Hold the glass with your right hand.
+
+9
+00:01:20,000 --> 00:01:30,000
+Lift the glass steadily and calmly.
+
+10
+00:01:30,000 --> 00:01:40,000
+Take the first small drink.
+
+11
+00:01:40,000 --> 00:01:50,000
+Lower the glass and breathe away from it.
+
+12
+00:01:50,000 --> 00:02:00,000
+Take the second small drink.
+
+13
+00:02:00,000 --> 00:02:10,000
+Lower it and breathe away again.
+
+14
+00:02:10,000 --> 00:02:20,000
+Take the third and final small drink.
+
+15
+00:02:20,000 --> 00:02:30,000
+Never breathe or blow into the glass.
+
+16
+00:02:30,000 --> 00:02:40,000
+After finishing, say: Alhamdulillah.
+
+17
+00:02:40,000 --> 00:02:50,000
+Bismillah. Right hand. Three calm portions. Breathe away. Alhamdulillah.
+
+18
+00:02:50,000 --> 00:03:00,000
+Practice with your family. Assalamu alaikum!
+
+
+12. AUTOMATIC ASSEMBLY CODE FOR THE LAPTOP
+==========================================
+
+FFmpeg and Python are already installed on this laptop. Save the code below as
+assemble_video.py in sunnah_water_project, then run:
+
+python assemble_video.py
+
+The script prefers motion/motion_XX.mp4 when present. Otherwise it creates a safe Ken Burns
+move from images/scene_XX.png. Each shot becomes exactly 10 seconds. It produces
+final_sunnah_water_1080p.mp4. It does not burn subtitles; upload subtitles.srt separately to
+YouTube for cleaner accessibility and easy correction.
+
+-------------------- BEGIN PYTHON CODE --------------------
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+IMAGES = ROOT / "images"
+MOTION = ROOT / "motion"
+SEGMENTS = ROOT / "segments"
+AUDIO = ROOT / "audio" / "narration.m4a"
+CONCAT_LIST = ROOT / "concat_list.txt"
+SILENT_VIDEO = ROOT / "silent_video.mp4"
+FINAL_VIDEO = ROOT / "final_sunnah_water_1080p.mp4"
+
+SCENE_COUNT = 18
+DURATION = 10
+FPS = 30
+
+
+def run(command):
+    print("RUN:", " ".join(str(x) for x in command))
+    subprocess.run(command, check=True)
+
+
+def require_tools():
+    if shutil.which("ffmpeg") is None:
+        sys.exit("FFmpeg was not found in PATH.")
+
+
+def make_segment(scene_number):
+    number = f"{scene_number:02d}"
+    image = IMAGES / f"scene_{number}.png"
+    motion = MOTION / f"motion_{number}.mp4"
+    output = SEGMENTS / f"scene_{number}.mp4"
+
+    common = [
+        "-r", str(FPS),
+        "-c:v", "libx264",
+        "-preset", "medium",
+        "-crf", "18",
+        "-pix_fmt", "yuv420p",
+        "-an",
+        "-movflags", "+faststart",
+        "-y",
+        str(output),
+    ]
+
+    if motion.exists():
+        # Freeze the final generated frame if the cloud clip is shorter than 10 seconds.
+        video_filter = (
+            "scale=1920:1080:force_original_aspect_ratio=increase,"
+            "crop=1920:1080,"
+            f"fps={FPS},tpad=stop_mode=clone:stop_duration={DURATION},"
+            f"trim=duration={DURATION},setpts=PTS-STARTPTS"
+        )
+        run(["ffmpeg", "-i", str(motion), "-vf", video_filter, "-t", str(DURATION)] + common)
+    elif image.exists():
+        frames = DURATION * FPS
+        # Odd scenes slowly zoom in; even scenes slowly zoom out for gentle visual variety.
+        if scene_number % 2:
+            zoom = "min(zoom+0.00012,1.04)"
+        else:
+            zoom = "if(eq(on,0),1.04,max(1.0,zoom-0.00012))"
+        video_filter = (
+            "scale=2200:1238:force_original_aspect_ratio=increase,"
+            "crop=2200:1238,"
+            f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':"
+            f"y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={FPS},"
+            "format=yuv420p"
+        )
+        run(["ffmpeg", "-loop", "1", "-i", str(image), "-vf", video_filter,
+             "-t", str(DURATION)] + common)
+    else:
+        sys.exit(f"Missing both {image} and {motion}")
+
+    return output
+
+
+def main():
+    require_tools()
+    SEGMENTS.mkdir(parents=True, exist_ok=True)
+    outputs = [make_segment(i) for i in range(1, SCENE_COUNT + 1)]
+
+    lines = []
+    for output in outputs:
+        safe_path = output.resolve().as_posix().replace("'", "'\\''")
+        lines.append(f"file '{safe_path}'")
+    CONCAT_LIST.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    run([
+        "ffmpeg", "-f", "concat", "-safe", "0", "-i", str(CONCAT_LIST),
+        "-c", "copy", "-movflags", "+faststart", "-y", str(SILENT_VIDEO)
+    ])
+
+    if AUDIO.exists():
+        run([
+            "ffmpeg", "-i", str(SILENT_VIDEO), "-i", str(AUDIO),
+            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-t", "180", "-movflags", "+faststart", "-y", str(FINAL_VIDEO)
+        ])
+    else:
+        shutil.copy2(SILENT_VIDEO, FINAL_VIDEO)
+        print("WARNING: narration.m4a was missing; final video is silent.")
+
+    print("DONE:", FINAL_VIDEO)
+
+
+if __name__ == "__main__":
+    main()
+--------------------- END PYTHON CODE ---------------------
+
+
+13. OPTIONAL IPHONE IMOVIE ASSEMBLY
+===================================
+
+1. Transfer only approved images, motion clips, narration, and sound effects to Files/Photos.
+2. Open iMovie, create a Movie project, and keep the phone in landscape while checking.
+3. Add scene 01 through scene 18 in numeric order.
+4. Make each scene exactly 10.0 seconds.
+5. Use only a gentle Ken Burns move; disable it on close hand/glass shots if it crops details.
+6. Use simple cuts or a 4-frame dissolve. Do not use flashy transitions.
+7. Add narration first, then keep ambience at roughly 8-12 percent under speech.
+8. Add large captions inside the safe area, maximum two lines, high contrast.
+9. Export 1080p at 30 fps. 4K is unnecessary for these generated 2K assets and costs storage.
+10. Transfer the export back to the laptop and keep a backup on the 2 TB HDD.
+
+Apple's current iMovie guide confirms iPhone can combine video clips and photos:
+https://support.apple.com/guide/imovie-iphone/welcome/ios
+
+
+14. QUALITY CONTROL - REJECT ON ANY FAILURE
+===========================================
+
+IMAGE QC FOR ALL 18 FRAMES
+- Same face, hairline, age, eyes, skin tone, outfit, socks, and body proportions.
+- Navy wristband remains on Yusuf's right wrist only.
+- Glass stays one object with the correct water level for that point in the sequence.
+- Five digits on visible hands; no fused fingers or wrist twisting.
+- Sink left, table right, same cabinets, pitcher, runner, chair, refrigerator, magnets.
+- Same morning light direction and outside tree.
+- No generated text, logo, watermark, second child, collage, or camera-axis reversal.
+- End state of one shot logically matches start state of the next.
+
+VIDEO QC
+- Scrub every frame around hand, glass, and mouth movement.
+- Reject face flicker, hand morphing, breathing glass, moving cabinets, or liquid changes.
+- No jump in Yusuf's screen position at cuts unless the action explains it.
+- Speech is clear on phone speaker at 40 percent volume.
+- Captions are readable on a phone and do not cover Yusuf's hands or the glass.
+- Runtime is 03:00 and resolution is 1920x1080.
+
+ISLAMIC/CHILD-SAFETY QC
+- Scholar/educator approved the wording.
+- No prophet, companion, angel, or sacred-person depiction.
+- No medical promise, fear tactic, sectarian attack, or shame toward a child.
+- Sit/stand nuance is not presented as a contradiction or as invalidating the drink.
+- Child-directed language is gentle, simple, and accurate.
+- All sounds, fonts, images, and assets are owned, licensed, or self-created.
+
+
+15. THUMBNAIL PROMPT AND YOUTUBE PACKAGE
+========================================
+
+THUMBNAIL IMAGE PROMPT
+----------------------
+Using the approved Yusuf character and exact kitchen references, create one clean 16:9
+YouTube thumbnail image. Yusuf sits at the locked honey-oak table, smiling gently and holding
+the clear water glass safely with his right-wristband hand at chest height, well away from
+his mouth. Same teal shirt, navy pants, face, hair, skin, and warm 2D children's animation
+style. Same kitchen, morning light, sink left and table right. Put Yusuf on the right third
+and leave bold empty space on the left for editor-added title. Correct fingers and glass.
+No generated words, Arabic text, logo, watermark, split screen, extra person, or sacred figure.
+
+Add thumbnail words later in the editor:
+DRINK WATER
+THE SUNNAH WAY
+
+Recommended title:
+How to Drink Water with Sunnah Manners | Islamic Learning for Kids
+
+Description:
+Join Yusuf as he learns simple Sunnah manners for drinking water: say Bismillah, use the
+right hand, drink in calm portions, breathe away from the glass, sit when practical, and say
+Alhamdulillah. This educational story is designed for Muslim families and young learners.
+
+Parents and educators: authentic reports include important context about sitting and
+standing, so please review the linked references and teach with qualified guidance.
+
+Sources:
+https://sunnah.com/muslim:2020a
+https://sunnah.com/muslim:2028a
+https://sunnah.com/abudawud:3728
+https://sunnah.com/tirmidhi:1885
+https://sunnah.com/muslim:2026
+https://sunnah.com/bukhari:5615
+
+Suggested tags:
+Islamic kids, Muslim kids, Sunnah for kids, drinking water Sunnah, Islamic manners,
+Bismillah, Alhamdulillah, Muslim parenting, Islamic education, halal kids content
+
+Upload checklist:
+1. Upload final_sunnah_water_1080p.mp4.
+2. Upload subtitles.srt and manually verify every caption.
+3. Upload the custom thumbnail after checking hand and glass anatomy.
+4. Set language to English (United States).
+5. Because this is explicitly targeted to children, set the correct "made for kids" audience
+   setting. YouTube requires creators to identify made-for-kids content:
+   https://support.google.com/youtube/answer/9528076
+6. Do not include children's private information, manipulative calls to action, or misleading
+   religious/medical claims.
+7. Watch the entire uploaded video once at 1080p before publishing.
+
+
+16. CREDIT-SAVING ORDER OF WORK
+===============================
+
+1. Scholar/educator approves the lesson wording.
+2. Record a rough narration and confirm it fits 3:00.
+3. Generate and approve four master references.
+4. Generate scene 01 only.
+5. Generate scenes 02-18 sequentially, approving each before continuing.
+6. Assemble a silent animatic from stills and verify continuity.
+7. Repair all rejected stills before starting a Lightning GPU.
+8. Animate only scenes 01, 02, 06, 07, 16, and 18 on Lightning.
+9. Stop the cloud GPU.
+10. Assemble final video, narration, sound effects, and captions.
+11. Run image, video, Islamic, child-safety, and copyright QC.
+12. Export, back up to the 2 TB HDD, upload, mark made for kids, and verify playback.
+
+
+17. FINAL PRODUCTION LOG TEMPLATE
+=================================
+
+Scene | Still approved | Face | Right wrist | Hands | Glass/water | Kitchen | Motion | Final
+01    |                |      |             |       |             |         |        |
+02    |                |      |             |       |             |         |        |
+03    |                |      |             |       |             |         | N/A    |
+04    |                |      |             |       |             |         | N/A    |
+05    |                |      |             |       |             |         | N/A    |
+06    |                |      |             |       |             |         |        |
+07    |                |      |             |       |             |         |        |
+08    |                |      |             |       |             |         | N/A    |
+09    |                |      |             |       |             |         | N/A    |
+10    |                |      |             |       |             |         | N/A    |
+11    |                |      |             |       |             |         | N/A    |
+12    |                |      |             |       |             |         | N/A    |
+13    |                |      |             |       |             |         | N/A    |
+14    |                |      |             |       |             |         | N/A    |
+15    |                |      |             |       |             |         | N/A    |
+16    |                |      |             |       |             |         |        |
+17    |                |      |             |       |             |         | N/A    |
+18    |                |      |             |       |             |         |        |
+
+Never continue past a failed continuity gate. Repair or regenerate that exact scene first.

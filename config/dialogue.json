@@ -1,0 +1,78 @@
+{
+  "sample_rate": 24000,
+  "speakers": {
+    "narrator": {
+      "label": "Narrator",
+      "kokoro_voice": "af_heart",
+      "speed": 0.98,
+      "direction": "Warm adult American woman; calm, clear, welcoming, never theatrical."
+    },
+    "yusuf": {
+      "label": "Yusuf",
+      "kokoro_voice": "am_puck",
+      "speed": 1.08,
+      "direction": "Bright youthful synthetic voice; curious and sincere, never babyish."
+    },
+    "mama": {
+      "label": "Mama",
+      "kokoro_voice": "af_bella",
+      "speed": 0.94,
+      "direction": "Distinct gentle adult American woman; patient teacher speaking off-screen."
+    }
+  },
+  "cues": [
+    {"id": "001", "scene": 1, "start": 0.4, "end": 4.6, "speaker": "narrator", "text": "Yusuf is thirsty. Can water become worship through beautiful manners?"},
+    {"id": "002", "scene": 1, "start": 5.0, "end": 9.2, "speaker": "yusuf", "text": "I am thirsty. Let me remember the Sunnah!", "tts_text": "I am thirsty. Let me remember the Soo-nah!"},
+
+    {"id": "003", "scene": 2, "start": 10.4, "end": 14.6, "speaker": "narrator", "text": "Water is a blessing from Allah, so Yusuf walks calmly."},
+    {"id": "004", "scene": 2, "start": 15.0, "end": 19.2, "speaker": "mama", "text": "Easy steps, Yusuf. Good manners begin before the first sip."},
+
+    {"id": "005", "scene": 3, "start": 20.4, "end": 24.6, "speaker": "mama", "text": "Choose one clean glass, and keep your hands steady."},
+    {"id": "006", "scene": 3, "start": 25.0, "end": 29.2, "speaker": "yusuf", "text": "I can begin carefully instead of rushing."},
+
+    {"id": "007", "scene": 4, "start": 30.4, "end": 34.6, "speaker": "yusuf", "text": "I will pour only the water I need."},
+    {"id": "008", "scene": 4, "start": 35.0, "end": 39.2, "speaker": "narrator", "text": "The glass stays on the counter, safe and steady."},
+
+    {"id": "009", "scene": 5, "start": 40.4, "end": 44.6, "speaker": "mama", "text": "Return the pitcher, then carry the glass with care."},
+    {"id": "010", "scene": 5, "start": 45.0, "end": 49.2, "speaker": "yusuf", "text": "My right hand keeps a gentle, steady grip."},
+
+    {"id": "011", "scene": 6, "start": 50.4, "end": 54.6, "speaker": "narrator", "text": "When practical, sitting is a careful Sunnah manner.", "tts_text": "When practical, sitting is a careful Soo-nah manner."},
+    {"id": "012", "scene": 6, "start": 55.0, "end": 59.2, "speaker": "mama", "text": "Authentic reports also teach us not to shame someone standing."},
+
+    {"id": "013", "scene": 7, "start": 60.4, "end": 64.6, "speaker": "mama", "text": "Before you drink, what do you say?"},
+    {"id": "014", "scene": 7, "start": 65.0, "end": 69.2, "speaker": "yusuf", "text": "Bismillah. I begin by remembering Allah.", "tts_text": "Biss-mill-lah. I begin by remembering Allah."},
+
+    {"id": "015", "scene": 8, "start": 70.4, "end": 74.6, "speaker": "narrator", "text": "Yusuf holds the glass with his right hand."},
+    {"id": "016", "scene": 8, "start": 75.0, "end": 79.2, "speaker": "yusuf", "text": "The navy wristband helps me check the correct hand."},
+
+    {"id": "017", "scene": 9, "start": 80.4, "end": 84.6, "speaker": "mama", "text": "Lift it slowly, with the water level and still."},
+    {"id": "018", "scene": 9, "start": 85.0, "end": 89.2, "speaker": "yusuf", "text": "Slow and steady means no spilling."},
+
+    {"id": "019", "scene": 10, "start": 90.4, "end": 94.6, "speaker": "narrator", "text": "He takes the first small drink, not one giant gulp."},
+    {"id": "020", "scene": 10, "start": 95.0, "end": 99.2, "speaker": "yusuf", "text": "One small sip, calmly and quietly."},
+
+    {"id": "021", "scene": 11, "start": 100.4, "end": 104.6, "speaker": "mama", "text": "Now lower the glass. Where should you breathe?"},
+    {"id": "022", "scene": 11, "start": 105.0, "end": 109.2, "speaker": "yusuf", "text": "Away from the rim, never into the water."},
+
+    {"id": "023", "scene": 12, "start": 110.4, "end": 114.6, "speaker": "narrator", "text": "The second small drink follows the same calm pattern."},
+    {"id": "024", "scene": 12, "start": 115.0, "end": 119.2, "speaker": "yusuf", "text": "Second sip, same right hand, still careful."},
+
+    {"id": "025", "scene": 13, "start": 120.4, "end": 124.6, "speaker": "mama", "text": "Lower it again before taking another breath."},
+    {"id": "026", "scene": 13, "start": 125.0, "end": 129.2, "speaker": "yusuf", "text": "Drink, lower, breathe away, then repeat."},
+
+    {"id": "027", "scene": 14, "start": 130.4, "end": 134.6, "speaker": "narrator", "text": "Now Yusuf takes his third and final small drink."},
+    {"id": "028", "scene": 14, "start": 135.0, "end": 139.2, "speaker": "yusuf", "text": "Third sip complete, with no noisy gulping."},
+
+    {"id": "029", "scene": 15, "start": 140.4, "end": 144.6, "speaker": "mama", "text": "Never breathe or blow into your glass."},
+    {"id": "030", "scene": 15, "start": 145.0, "end": 149.2, "speaker": "yusuf", "text": "I put it down before I breathe."},
+
+    {"id": "031", "scene": 16, "start": 150.4, "end": 154.6, "speaker": "mama", "text": "What do we say when we finish?"},
+    {"id": "032", "scene": 16, "start": 155.0, "end": 159.2, "speaker": "yusuf", "text": "Alhamdulillah. I thank Allah for the water.", "tts_text": "Al-ham-doo-lil-lah. I thank Allah for the water."},
+
+    {"id": "033", "scene": 17, "start": 160.4, "end": 164.6, "speaker": "narrator", "text": "Let us review the six manners together."},
+    {"id": "034", "scene": 17, "start": 165.0, "end": 169.4, "speaker": "yusuf", "text": "Bismillah, right hand, three portions, breathe away, sit, Alhamdulillah.", "tts_text": "Biss-mill-lah, right hand, three portions, breathe away, sit, Al-ham-doo-lil-lah."},
+
+    {"id": "035", "scene": 18, "start": 170.4, "end": 174.6, "speaker": "mama", "text": "Practice gently, and ask a trusted teacher when unsure."},
+    {"id": "036", "scene": 18, "start": 175.0, "end": 179.4, "speaker": "yusuf", "text": "I will remember at my next drink. Assalamu alaikum!", "tts_text": "I will remember at my next drink. As-saa-laa-moo a-lay-koom!"}
+  ]
+}

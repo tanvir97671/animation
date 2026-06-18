@@ -1,0 +1,30 @@
+{
+  "project_name": "sunnah_water_video",
+  "scene_count": 18,
+  "scene_duration_seconds": 10,
+  "final_width": 1920,
+  "final_height": 1080,
+  "final_fps": 30,
+  "gemini_min_width": 1280,
+  "gemini_min_height": 720,
+  "animated_scenes": [1, 7, 16, 2, 6, 18],
+  "ltx": {
+    "runtime_dir": ".runtime/LTX-Video",
+    "pipeline_config": "config/ltxv-2b-l4.yaml",
+    "negative_prompt_key": "global_negative",
+    "profiles": {
+      "smoke": {
+        "width": 512,
+        "height": 288,
+        "num_frames": 25,
+        "frame_rate": 24
+      },
+      "final": {
+        "width": 1024,
+        "height": 576,
+        "num_frames": 97,
+        "frame_rate": 24
+      }
+    }
+  }
+}
