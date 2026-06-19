@@ -8,6 +8,19 @@ LTX_COMMIT="4b2d053057623ddd4d0a1d3e9cd28890e9ef487f"
 WITH_MODELS=0
 WITH_TTS=0
 
+mkdir -p "$ROOT/output"
+LOG_FILE="$ROOT/output/bootstrap.log"
+
+on_error() {
+  local exit_code=$?
+  echo
+  echo "BOOTSTRAP FAILED (exit $exit_code) near line ${BASH_LINENO[0]}." >&2
+  echo "Reopen a terminal and inspect: tail -n 100 '$LOG_FILE'" >&2
+  echo "The Hugging Face cache is resumable; rerunning the same command is safe." >&2
+  exit "$exit_code"
+}
+trap on_error ERR
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --with-models) WITH_MODELS=1 ;;
@@ -19,6 +32,20 @@ while [[ $# -gt 0 ]]; do
   esac
   shift
 done
+
+if [[ "$WITH_MODELS" -eq 1 ]]; then
+  free_kib="$(df -Pk "$ROOT" | awk 'NR==2 {print $4}')"
+  cache_kib="$(du -sk "$ROOT/.cache/huggingface" 2>/dev/null | awk '{print $1}')"
+  cache_kib="${cache_kib:-0}"
+  free_gib=$((free_kib / 1024 / 1024))
+  recoverable_gib=$(((free_kib + cache_kib) / 1024 / 1024))
+  echo "Disk preflight: ${free_gib} GiB free; ${recoverable_gib} GiB free plus existing model cache."
+  if (( free_gib < 8 || recoverable_gib < 35 )); then
+    echo "Insufficient disk for the pinned model cache and safe working space." >&2
+    echo "Use a Studio disk with at least 35 GiB available, then rerun this command." >&2
+    exit 2
+  fi
+fi
 
 for command in git ffmpeg ffprobe python3; do
   if ! command -v "$command" >/dev/null 2>&1; then
@@ -68,6 +95,9 @@ export HUGGINGFACE_HUB_CACHE="$HF_HOME/hub"
 export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
 export PROJECT_ROOT="$ROOT"
 export LTX_RUNTIME_DIR="$LTX_DIR"
+export HF_HUB_DOWNLOAD_TIMEOUT="${HF_HUB_DOWNLOAD_TIMEOUT:-120}"
+export HF_HUB_ETAG_TIMEOUT="${HF_HUB_ETAG_TIMEOUT:-30}"
+export PIP_PROGRESS_BAR="off"
 
 python - <<'PY'
 import torch
@@ -106,6 +136,7 @@ text_encoder = Path(snapshot_download(
     repo_id="PixArt-alpha/PixArt-XL-2-1024-MS",
     revision="b89adadeccd9ead2adcb9fa2825d3fabec48d404",
     allow_patterns=["text_encoder/*", "tokenizer/*"],
+    max_workers=1,
 ))
 print("Downloaded required T5 text encoder/tokenizer:", text_encoder)
 text_link = runtime / "pixart-text-encoder"

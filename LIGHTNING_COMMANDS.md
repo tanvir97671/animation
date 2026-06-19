@@ -31,8 +31,27 @@ sudo apt-get install -y git ffmpeg espeak-ng
 
 ## 3. Install the project, pinned LTX runtime, and model cache
 
+Start the long installation in the background so a disconnected terminal tab does not stop
+it:
+
 ```bash
-bash scripts/bootstrap_lightning.sh --with-models --with-tts
+bash scripts/start_bootstrap_lightning.sh
+tail -f output/bootstrap.log
+```
+
+Press `Ctrl+C` only to stop watching the log; the background bootstrap continues. In a new
+terminal, check it with:
+
+```bash
+cd sunnah-water-video
+cat output/bootstrap.pid
+ps -p "$(cat output/bootstrap.pid)" -o pid,etime,cmd
+tail -n 50 output/bootstrap.log
+```
+
+When the log ends with `Bootstrap complete`, run:
+
+```bash
 source scripts/env.sh
 sunnah-video doctor --require-gpu
 ```

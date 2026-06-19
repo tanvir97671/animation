@@ -69,7 +69,8 @@ Story images must be 16:9 PNG files at 1280x720 or larger. Gemini 2K is preferre
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL> sunnah-water-video
 cd sunnah-water-video
-bash scripts/bootstrap_lightning.sh --with-models --with-tts
+bash scripts/start_bootstrap_lightning.sh
+tail -f output/bootstrap.log
 source scripts/env.sh
 sunnah-video doctor --require-gpu
 sunnah-video validate
@@ -122,4 +123,5 @@ sunnah-video validate --allow-missing
 - LTX model files: https://huggingface.co/Lightricks/LTX-Video
 - Kokoro voice model: https://huggingface.co/hexgrad/Kokoro-82M
 - Gemini image generation: https://ai.google.dev/gemini-api/docs/image-generation
+"# animation" 
 "# animation" 
