@@ -63,12 +63,25 @@ PY
 
 mkdir -p "$ROOT/.runtime" "$ROOT/.cache/huggingface" "$ROOT/output"
 
-if [[ ! -d "$ROOT/.venv" ]]; then
-  python3 -m venv --system-site-packages "$ROOT/.venv"
+if [[ "$WITH_TTS" -eq 1 ]] && ! command -v espeak-ng >/dev/null 2>&1; then
+  echo "espeak-ng is required for Kokoro English fallback." >&2
+  echo "Run: sudo apt-get update && sudo apt-get install -y espeak-ng" >&2
+  exit 2
 fi
 
-# shellcheck disable=SC1091
-source "$ROOT/.venv/bin/activate"
+STUDIO_PYTHON_MARKER="$ROOT/.runtime/use-studio-python"
+if [[ -f "$ROOT/.venv/bin/activate" ]]; then
+  # shellcheck disable=SC1091
+  source "$ROOT/.venv/bin/activate"
+elif python3 -m venv --system-site-packages "$ROOT/.venv"; then
+  # shellcheck disable=SC1091
+  source "$ROOT/.venv/bin/activate"
+  rm -f "$STUDIO_PYTHON_MARKER"
+else
+  echo "Virtual environments are unavailable; using the active Lightning Studio Python."
+  touch "$STUDIO_PYTHON_MARKER"
+fi
+
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install --editable "$ROOT"
 
@@ -82,11 +95,6 @@ python "$ROOT/scripts/patch_ltx_for_l4.py" "$LTX_DIR/ltx_video/inference.py"
 python -m pip install --editable "${LTX_DIR}[inference]"
 
 if [[ "$WITH_TTS" -eq 1 ]]; then
-  if ! command -v espeak-ng >/dev/null 2>&1; then
-    echo "espeak-ng is required for Kokoro English fallback." >&2
-    echo "Run: sudo apt-get update && sudo apt-get install -y espeak-ng" >&2
-    exit 2
-  fi
   python -m pip install --editable "$ROOT[tts]"
 fi
 
