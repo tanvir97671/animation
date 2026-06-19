@@ -125,3 +125,4 @@ sunnah-video validate --allow-missing
 - Gemini image generation: https://ai.google.dev/gemini-api/docs/image-generation
 "# animation" 
 "# animation" 
+"# animation" 

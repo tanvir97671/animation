@@ -8,7 +8,7 @@ LTX_COMMIT="4b2d053057623ddd4d0a1d3e9cd28890e9ef487f"
 WITH_MODELS=0
 WITH_TTS=0
 
-mkdir -p "$ROOT/output"
+mkdir -p "$ROOT/output" "$ROOT/.cache/huggingface"
 LOG_FILE="$ROOT/output/bootstrap.log"
 
 on_error() {
@@ -35,7 +35,7 @@ done
 
 if [[ "$WITH_MODELS" -eq 1 ]]; then
   free_kib="$(df -Pk "$ROOT" | awk 'NR==2 {print $4}')"
-  cache_kib="$(du -sk "$ROOT/.cache/huggingface" 2>/dev/null | awk '{print $1}')"
+  cache_kib="$(du -sk "$ROOT/.cache/huggingface" | awk '{print $1}')"
   cache_kib="${cache_kib:-0}"
   free_gib=$((free_kib / 1024 / 1024))
   recoverable_gib=$(((free_kib + cache_kib) / 1024 / 1024))
