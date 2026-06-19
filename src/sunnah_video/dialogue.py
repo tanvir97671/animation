@@ -115,6 +115,36 @@ def _media_duration(path: Path) -> float:
     return float(result.stdout.strip())
 
 
+def _atempo_factor(duration: float, window: float) -> float | None:
+    if duration <= window + 0.05:
+        return None
+    target_duration = max(window - 0.04, 0.25)
+    return duration / target_duration
+
+
+def _fit_generated_audio(path: Path, duration: float, window: float) -> bool:
+    factor = _atempo_factor(duration, window)
+    if factor is None:
+        return False
+
+    fitted = path.with_name(f"{path.stem}_fitted.wav")
+    run(
+        [
+            "ffmpeg",
+            "-i",
+            str(path),
+            "-filter:a",
+            f"atempo={factor:.6f}",
+            "-c:a",
+            "pcm_s16le",
+            "-y",
+            str(fitted),
+        ]
+    )
+    fitted.replace(path)
+    return True
+
+
 def validate_voice_assets(root: Path) -> list[str]:
     require_command("ffprobe")
     errors = validate_dialogue(root)
@@ -141,6 +171,7 @@ def generate_tts(
     device: str = "cpu",
     force: bool = False,
 ) -> None:
+    require_command("ffmpeg")
     errors = validate_dialogue(root)
     if errors:
         raise ValueError("; ".join(errors))
@@ -184,7 +215,11 @@ def generate_tts(
             raise RuntimeError(f"Kokoro produced no audio for cue {cue['id']}")
         waveform = np.concatenate(chunks)
         sf.write(output, waveform, sample_rate, subtype="PCM_16")
-        print(f"Generated: {output.relative_to(root)}")
+        duration = len(waveform) / sample_rate
+        window = float(cue["end"]) - float(cue["start"])
+        fitted = _fit_generated_audio(output, duration, window)
+        action = "Generated and fitted" if fitted else "Generated"
+        print(f"{action}: {output.relative_to(root)}")
 
 
 def write_subtitles(root: Path) -> Path:

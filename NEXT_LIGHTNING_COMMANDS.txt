@@ -36,6 +36,9 @@ sunnah-video voices --generate --device cpu
 sunnah-video voices --validate
 sunnah-video voices --mix
 
+Voice generation automatically uses FFmpeg atempo to fit any long Kokoro result into
+its configured cue window while preserving pitch.
+
 Check that the combined dialogue is exactly 180 seconds:
 
 ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 audio/dialogue_mix.wav

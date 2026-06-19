@@ -7,7 +7,7 @@ from pathlib import Path
 
 from sunnah_video.assets import image_dimensions
 from sunnah_video.common import ffconcat_escape, load_project, project_root
-from sunnah_video.dialogue import load_dialogue, validate_dialogue
+from sunnah_video.dialogue import _atempo_factor, load_dialogue, validate_dialogue
 from sunnah_video.ltx import build_ltx_command, load_prompts
 
 from scripts.patch_ltx_for_l4 import MARKER, patch_inference
@@ -87,6 +87,12 @@ class ProjectTests(unittest.TestCase):
 
     def test_dialogue_timing_and_density_are_valid(self) -> None:
         self.assertEqual(validate_dialogue(self.root), [])
+
+    def test_generated_voice_fit_only_speeds_up_long_audio(self) -> None:
+        self.assertIsNone(_atempo_factor(3.0, 3.0))
+        factor = _atempo_factor(4.5, 4.0)
+        self.assertIsNotNone(factor)
+        self.assertGreater(factor, 1.0)
 
     def test_l4_patch_is_idempotent(self) -> None:
         source = '''import torch
