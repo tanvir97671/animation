@@ -56,6 +56,15 @@ Preview the MP4. Stop if Yusuf's face, hands, clothes, cup, or kitchen changes.
 Start with the most useful scenes in this order: 1, 7, 16, 2, 6, 18.
 For each scene, generate one clip, preview it, and approve it only if it is good.
 
+The L4-safe final profile uses 81 frames at 1024x576. Confirm that the updated
+configuration was pulled, then enable PyTorch's expandable CUDA allocator:
+
+python -c "import json; print(json.load(open('config/project.json'))['ltx']['profiles']['final'])"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+The printed num_frames value must be 81. The older 97-frame profile can run out of
+memory during VAE decoding on an L4.
+
 sunnah-video motion --scene 1 --profile final
 sunnah-video status
 find output/ltx_raw/final/scene_01 -maxdepth 1 -type f -name '*.mp4' -print

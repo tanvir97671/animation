@@ -31,6 +31,10 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(profile["height"] % 32, 0)
             self.assertEqual((profile["num_frames"] - 1) % 8, 0)
 
+    def test_final_profile_fits_l4_memory_budget(self) -> None:
+        profile = self.config["ltx"]["profiles"]["final"]
+        self.assertLessEqual(profile["num_frames"], 81)
+
     def test_only_low_risk_scenes_have_prompts(self) -> None:
         expected = {f"{scene:02d}" for scene in self.config["animated_scenes"]}
         self.assertEqual(set(self.prompts["scenes"]), expected)
