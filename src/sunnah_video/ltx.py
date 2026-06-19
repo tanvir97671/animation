@@ -37,7 +37,7 @@ def build_ltx_command(
     pipeline_config = root / ltx["pipeline_config"]
     image = expected_scene_path(root, scene)
 
-    return [
+    command = [
         sys.executable,
         str(inference),
         "--prompt",
@@ -66,9 +66,11 @@ def build_ltx_command(
         str(pipeline_config),
         "--output_path",
         str(output_dir),
-        "--offload_to_cpu",
-        "True",
     ]
+    offload_to_cpu = profile.get("offload_to_cpu")
+    if offload_to_cpu is not None:
+        command.extend(["--offload_to_cpu", "True" if offload_to_cpu else "False"])
+    return command
 
 
 def generate_scene(

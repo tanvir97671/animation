@@ -8,7 +8,7 @@ from pathlib import Path
 from sunnah_video.assets import image_dimensions
 from sunnah_video.common import ffconcat_escape, load_project, project_root
 from sunnah_video.dialogue import load_dialogue, validate_dialogue
-from sunnah_video.ltx import load_prompts
+from sunnah_video.ltx import build_ltx_command, load_prompts
 
 from scripts.patch_ltx_for_l4 import MARKER, patch_inference
 
@@ -101,6 +101,10 @@ class ProjectTests(unittest.TestCase):
             self.assertIn(MARKER, first)
             self.assertIn("torch_dtype=torch.bfloat16", first)
             self.assertEqual(first, second)
+
+    def test_ltx_command_does_not_force_cpu_offload_by_default(self) -> None:
+        command = build_ltx_command(self.root, 1, "smoke", self.root / "output" / "test")
+        self.assertNotIn("--offload_to_cpu", command)
 
 
 if __name__ == "__main__":
