@@ -56,6 +56,10 @@ source scripts/env.sh
 sunnah-video doctor --require-gpu
 ```
 
+Run those commands one at a time. `env.sh` supports Lightning's default zsh terminal and
+does not enable shell-wide `errexit`, so a failed diagnostic remains visible instead of
+closing the terminal tab.
+
 The first install/download can take time. It downloads official model files into
 `.cache/huggingface`, which Git ignores. Allow at least 35 GB free for the roughly 26 GB model
 cache plus environment and outputs. It also applies a pinned BF16 loader patch that prevents

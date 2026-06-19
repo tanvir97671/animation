@@ -1,0 +1,94 @@
+LIGHTNING AI: CONTINUE AFTER THE COMPLETED BOOTSTRAP
+====================================================
+
+Your terminal log ends with "Bootstrap complete". Do not run the bootstrap again.
+Open a new Lightning terminal and run each block separately.
+
+First update the cloned code after this fix has been pushed to GitHub:
+
+cd ~/animation
+git pull
+
+1. ENTER THE CLONED PROJECT AND LOAD ITS ENVIRONMENT
+
+cd ~/animation
+source scripts/env.sh
+
+2. CONFIRM THE L4 AND INSTALLED RUNTIME
+
+sunnah-video doctor --require-gpu
+
+Continue only if the doctor command passes and reports NVIDIA L4/CUDA.
+Run the commands one at a time so any failing command remains visible in the terminal.
+
+3. CHECK THE 18 GEMINI IMAGES
+
+ls -lh gemini_images/scenes/
+sunnah-video validate
+
+Required names are scene_01.png through scene_18.png. Continue only when validation
+prints PASS. The images must be 16:9 PNG files at least 1280x720.
+
+4. REVIEW AND GENERATE THE THREE DIFFERENT VOICES
+
+sunnah-video voices --plan
+sunnah-video voices --generate --device cpu
+sunnah-video voices --validate
+sunnah-video voices --mix
+
+Check that the combined dialogue is exactly 180 seconds:
+
+ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 audio/dialogue_mix.wav
+
+5. PRINT THE FIRST MOTION COMMAND WITHOUT SPENDING GPU CREDITS
+
+sunnah-video motion --scene 1 --profile smoke --dry-run
+
+6. RUN ONLY ONE SHORT SMOKE TEST
+
+sunnah-video motion --scene 1 --profile smoke
+find output/ltx_raw/smoke/scene_01 -maxdepth 1 -type f -name '*.mp4' -print
+
+Preview the MP4. Stop if Yusuf's face, hands, clothes, cup, or kitchen changes.
+
+7. GENERATE FINAL MOTION CONSERVATIVELY
+
+Start with the most useful scenes in this order: 1, 7, 16, 2, 6, 18.
+For each scene, generate one clip, preview it, and approve it only if it is good.
+
+sunnah-video motion --scene 1 --profile final
+sunnah-video status
+find output/ltx_raw/final/scene_01 -maxdepth 1 -type f -name '*.mp4' -print
+
+After watching and accepting that exact result:
+
+sunnah-video approve --scene 1
+
+Repeat by changing 1 to the next scene number. Check Lightning credits after every
+generation. Missing motion clips are automatically replaced with safe still-image motion,
+so do not spend all 14 credits trying to animate all 18 scenes.
+
+8. ASSEMBLE THE FULL 3-MINUTE 16:9 VIDEO
+
+sunnah-video validate
+sunnah-video assemble
+ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of json output/final_sunnah_water_1080p.mp4
+ls -lh output/final_sunnah_water_1080p.mp4
+
+Expected result: 1920x1080, 30 fps, approximately 180 seconds.
+
+9. DOWNLOAD THESE FILES BEFORE STOPPING THE LIGHTNING STUDIO
+
+output/final_sunnah_water_1080p.mp4
+output/generation_log.jsonl
+subtitles/subtitles.srt
+audio/dialogue_mix.wav
+
+IMPORTANT
+=========
+
+- Pressing Ctrl+C while running "tail -f output/bootstrap.log" only stops log watching.
+- The old "Venv creation is not allowed" message was handled by the script's Lightning
+  Studio fallback. It is not the final result.
+- The final result in your supplied log is successful: model files, TTS, CUDA, and the L4
+  runtime were installed.
